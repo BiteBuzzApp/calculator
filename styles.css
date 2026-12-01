@@ -1,0 +1,21 @@
+div {
+    border: 1px solid black;
+}
+
+.container {
+    margin: 10px;
+    width: 400px;
+    height: 600px;
+    display: flex;
+}
+
+.display {
+    display: flex;
+    margin: 15px;
+    width: auto;
+    height: 100px
+}
+
+.left {
+
+}
