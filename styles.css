@@ -7,15 +7,32 @@ div {
     width: 400px;
     height: 600px;
     display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
 }
 
 .display {
     display: flex;
     margin: 15px;
-    width: auto;
+    width: 350px;
     height: 100px
 }
 
-.left {
 
+
+button {
+    padding: 15px;
+    font-size: 15px;
+}
+
+.left {
+    display: flex;
+    flex-wrap: wrap;
+    width: 175px;
+}
+
+.right {
+    display: flex;
+    flex-wrap: wrap;
+    width: 175px;
 }
