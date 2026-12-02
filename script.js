@@ -22,7 +22,6 @@ let operator = null;
 let inputTwo = "";
 
 //function that connects these variables to the functions 
-// 1=add, 2=subtract, 3=multiply, 4=divide
 
 function operate(inputOne,operator,inputTwo){
     if (operator === "+"){
@@ -39,9 +38,8 @@ function operate(inputOne,operator,inputTwo){
     }
 }
 
-//console.log(operate(1,4,1))
-
 //connect buttons to input values
+
 const numberButtons = document.querySelectorAll(".numbers")
 
 numberButtons.forEach((button) => {
@@ -53,6 +51,7 @@ numberButtons.forEach((button) => {
         else {
             inputTwo += button.textContent
             display.textContent = inputTwo
+
         }
         console.log(inputOne)
         console.log(inputTwo)
@@ -69,7 +68,24 @@ operatorButtons.forEach((button) => {
     })
 })
 
+const equals = document.querySelector(".equal")
+
+equals.addEventListener("click", () => {
+        if (inputOne !== "" && operator !== null && inputTwo !== ""){
+            evaluate()
+            operator = null
+        }
+    })
+
 
 const display = document.querySelector(".display")
 
+//To make chaining multiple operations together and dispaly results
+function evaluate () {
+    const result = operate(Number(inputOne), operator, Number(inputTwo))
+    display.textContent = result
+    inputOne = result
+    inputTwo = ""
+
+}
 
