@@ -17,26 +17,43 @@ function division(inputOne, inputTwo){
 };
 
 //variables for inputs and operator
-let inputOne = 0;
-const operator = 0;
-let inputTwo = 0;
+let inputOne = "";
+const operator = null;
+let inputTwo = "";
 
 //function that connects these variables to the functions 
 // 1=add, 2=subtract, 3=multiply, 4=divide
 
 function operate(inputOne,operator,inputTwo){
-    if (operator === 1){
+    if (operator === "+"){
         return addition(inputOne,inputTwo)
     }
-    else if (operator === 2){
+    else if (operator === "-"){
         return subtraction(inputOne,inputTwo)
     }
-    else if (operator === 3){
+    else if (operator === "x"){
         return multiplication(inputOne,inputTwo)
     }
-    else if (operator === 4){
+    else if (operator === "/"){
         return division(inputOne,inputTwo)
     }
 }
 
-console.log(operate(1,4,1))
+//console.log(operate(1,4,1))
+
+//connect buttons to input values
+const numberButtons = document.querySelectorAll(".numbers")
+
+numberButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        if (operator === null){
+         inputOne += button.textContent
+        }
+        else {
+            inputTwo += button.textContent
+        }
+        console.log(inputOne)
+        console.log(inputTwo)
+    })
+})
+
