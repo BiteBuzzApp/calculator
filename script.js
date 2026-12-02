@@ -18,7 +18,7 @@ function division(inputOne, inputTwo){
 
 //variables for inputs and operator
 let inputOne = "";
-const operator = null;
+let operator = null;
 let inputTwo = "";
 
 //function that connects these variables to the functions 
@@ -48,12 +48,28 @@ numberButtons.forEach((button) => {
     button.addEventListener("click", () => {
         if (operator === null){
          inputOne += button.textContent
+         display.textContent = inputOne
         }
         else {
             inputTwo += button.textContent
+            display.textContent = inputTwo
         }
         console.log(inputOne)
         console.log(inputTwo)
     })
 })
+
+const operatorButtons = document.querySelectorAll(".operators")
+
+operatorButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        operator = button.textContent
+
+        console.log(operator)
+    })
+})
+
+
+const display = document.querySelector(".display")
+
 
