@@ -53,8 +53,6 @@ numberButtons.forEach((button) => {
             display.textContent = inputTwo
 
         }
-        console.log(inputOne)
-        console.log(inputTwo)
     })
 })
 
@@ -62,9 +60,18 @@ const operatorButtons = document.querySelectorAll(".operators")
 
 operatorButtons.forEach((button) => {
     button.addEventListener("click", () => {
-        operator = button.textContent
+        if (operator === null) {
+            operator = button.textContent
+        }
+        else if (inputOne !== "" && operator !== null && inputTwo !== "") {
+            evaluate()
+            display.textContent = inputOne
+            operator = button.textContent
+        }
+        else if (inputOne !== "" && operator !== null && inputTwo === "") {
+            operator = button.textContent
+        }
 
-        console.log(operator)
     })
 })
 
@@ -82,10 +89,20 @@ const display = document.querySelector(".display")
 
 //To make chaining multiple operations together and dispaly results
 function evaluate () {
-    const result = operate(Number(inputOne), operator, Number(inputTwo))
+    let result = operate(Number(inputOne), operator, Number(inputTwo))
+    result = Math.round(result * 1000) / 1000
     display.textContent = result
     inputOne = result
     inputTwo = ""
-
 }
 
+//clear button 
+
+const clearButton = document.querySelector(".clear")
+clearButton.addEventListener("click", () => {
+    result = ""
+    inputOne = ""
+    inputTwo = ""
+    operator = null
+    display.textContent = result
+})
