@@ -38,12 +38,18 @@ function operate(inputOne,operator,inputTwo){
     }
 }
 
+//to differential whether to append or not after = is pressed
+let clearAnswer = false
+
 //connect buttons to input values
 
 const numberButtons = document.querySelectorAll(".numbers")
-
 numberButtons.forEach((button) => {
     button.addEventListener("click", () => {
+        if (clearAnswer === true ) {
+            inputOne = ""
+            clearAnswer = false
+        }
         if (operator === null){
          inputOne += button.textContent
          display.textContent = inputOne
@@ -57,30 +63,35 @@ numberButtons.forEach((button) => {
 })
 
 const operatorButtons = document.querySelectorAll(".operators")
-
 operatorButtons.forEach((button) => {
     button.addEventListener("click", () => {
+
+        if (inputOne === "") return;
+
         if (operator === null) {
             operator = button.textContent
+            clearAnswer = false
         }
         else if (inputOne !== "" && operator !== null && inputTwo !== "") {
             evaluate()
-            display.textContent = inputOne
+            if (inputOne!== ""){
             operator = button.textContent
+            clearAnswer = false
+            }
         }
         else if (inputOne !== "" && operator !== null && inputTwo === "") {
             operator = button.textContent
+            
         }
-
     })
 })
 
 const equals = document.querySelector(".equal")
-
 equals.addEventListener("click", () => {
         if (inputOne !== "" && operator !== null && inputTwo !== ""){
             evaluate()
             operator = null
+            clearAnswer = true
         }
     })
 
@@ -89,20 +100,30 @@ const display = document.querySelector(".display")
 
 //To make chaining multiple operations together and dispaly results
 function evaluate () {
+    if (inputOne !== "" && operator === "/" && Number(inputTwo) === 0){
+        display.textContent = "undefined dummy"
+        inputOne = ""
+        operator = null
+        inputTwo = ""
+    }
+
+    else {
     let result = operate(Number(inputOne), operator, Number(inputTwo))
     result = Math.round(result * 1000) / 1000
     display.textContent = result
     inputOne = result
     inputTwo = ""
+    }
 }
 
 //clear button 
 
 const clearButton = document.querySelector(".clear")
 clearButton.addEventListener("click", () => {
-    result = ""
     inputOne = ""
     inputTwo = ""
     operator = null
-    display.textContent = result
+    display.textContent = ""
+    clearAnswer = false
 })
+
